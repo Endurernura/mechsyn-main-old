@@ -1,0 +1,1 @@
+"""MechSyn synergy regression."""

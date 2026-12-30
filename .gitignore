@@ -1,0 +1,17 @@
+raw/
+inputs/
+runs/
+__pycache__/
+*.pyc
+*.csv
+*.jsonl
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.pkl
+*.log
+*.zip
+
+MechSyn_data/

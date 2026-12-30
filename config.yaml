@@ -1,0 +1,81 @@
+seed: 42
+task:
+  type: regression
+  target: Bliss
+  dataset: DrugCombDB
+model:
+  hidden_dim: 512
+  dropout: 0.1
+  drug_encoder:
+    gnn_dim: 256
+    func_dim: 256
+    morgan_dim: 1024
+    use_fingerprint: true
+    use_molecular_graph: false
+  cell_encoder:
+    input_dim: 512
+    use_expression: true
+    use_pathway_activity: false
+  context:
+    num_context_layers: 1
+    context_num_heads: 8
+  cmib:
+    use_symmetric_pair: true
+  graph_query:
+    hidden_dim: 128
+  path_encoder:
+    hidden_dim: 128
+    num_targets: 15852
+    num_pathways: 2885
+    num_mechanism_programs: 31
+  evidence:
+    num_experts: 4
+    num_evidence_slots: 4
+    experts_per_type: 1
+    max_candidate_paths: 128
+    min_candidate_paths: 1
+    attention_type: masked_softmax
+    router_temperature: 1.0
+  evidence_encoder:
+    type: transformer
+    num_layers: 1
+    num_heads: 4
+  fusion:
+    type: additive
+loss:
+  lambda_base: 0.3
+  lambda_clip: 0.2
+  lambda_div: 0.01
+  lambda_balance: 0.0
+  clip_temperature: 0.07
+  clip_sigma: 1.0
+  graph_epsilon: 0.0001
+  lambda_graph: 0.01
+  gr_warmup_epochs: 10
+  gr_ramp_epochs: 10
+training:
+  batch_size: 256
+  num_workers: 0
+  pretrain:
+    enabled: true
+    epochs: 20
+    lr: 0.0001
+    weight_decay: 0.0001
+    warmup_epochs: 5
+    grad_clip: 1.0
+    early_stopping_patience: 20
+    monitor: rmse
+    monitor_mode: min
+  joint:
+    enabled: true
+    epochs: 80
+    cmib_lr: 1.0e-05
+    evidence_lr: 0.0001
+    weight_decay: 0.0001
+    warmup_epochs: 3
+    grad_clip: 1.0
+    early_stopping_patience: 20
+    monitor: rmse
+    monitor_mode: min
+  optimizer: AdamW
+  scheduler: cosine
